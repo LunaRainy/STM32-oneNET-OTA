@@ -1,0 +1,27 @@
+# Build outputs
+Output/
+Listing/
+Listings/
+Objects/
+*.o
+*.d
+*.crf
+*.dep
+*.axf
+*.hex
+*.bin
+*.lnp
+*.sct
+*.htm
+*.build_log.htm
+*.map
+
+# IDE config (user-specific)
+*.uvguix.*
+*.uvguix
+DebugConfig/
+
+# Misc
+.vscode/
+d
+tools/
