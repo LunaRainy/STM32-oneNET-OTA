@@ -27,7 +27,7 @@
 
 //协议文件
 #include "onenet.h"
-#include "mqttkit.h"
+#include "MqttKit.h"
 
 //硬件驱动
 #include "bsp_usart.h"
@@ -47,15 +47,21 @@
 #include "cJSON.h"
 
 //产品ID
-#define PROID		"xfXU3k5E92"
+#ifndef PROID
+#define PROID ""
+#endif
 
 //Token
-#define TOKEN	"version=2018-10-31&res=products%2FxfXU3k5E92%2Fdevices%2Fdevice1&et=1840712075&method=md5&sign=O3tNBPrwQTfiznKw5Ud2ew%3D%3D"
+#ifndef TOKEN
+#define TOKEN ""
+#endif
 
 //设备名称
-#define DEVID		"device1"
+#ifndef DEVID
+#define DEVID ""
+#endif
 
-extern unsigned char esp8266_buf[512];
+extern unsigned char esp8266_buf[2048];
 extern uint8_t Alarm_flag;
 //==========================================================
 //	函数名称：	OneNet_DevLink
@@ -77,9 +83,8 @@ _Bool OneNet_DevLink(void)
 	int i = 0;
 	_Bool status = 1;
 	
-	UsartPrintf(USART_DEBUG, "OneNet_DevLink\r\n"
-							"PROID: %s,	TOKEN: %s, DEVID:%s\r\n"
-                        , PROID, TOKEN, DEVID);
+	/* Inactive legacy example. Do not try empty credentials. */
+    if (!PROID[0] || !TOKEN[0] || !DEVID[0]) return 1;
 	
 	if(MQTT_PacketConnect(PROID, TOKEN, DEVID, 256, 1, MQTT_QOS_LEVEL0, NULL, NULL, 0, &mqttPacket) == 0)
 	{

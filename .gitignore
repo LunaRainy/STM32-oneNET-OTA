@@ -24,4 +24,16 @@ DebugConfig/
 # Misc
 .vscode/
 d
-tools/
+
+
+# Local firmware, credentials and build products
+/build-out/
+*.elf
+*.fw
+*.key
+*.secret
+*.local.*
+__pycache__/
+*.pyc
+*.exe
+*.su
