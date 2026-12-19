@@ -14,7 +14,9 @@
 #include <stdio.h>
 
 
-#define ESP8266_WIFI_INFO		"AT+CWJAP=\"LS\",\"dcf12456\"\r\n"//wifi
+#ifndef ESP8266_WIFI_INFO
+#define ESP8266_WIFI_INFO ""
+#endif
 
 #define ESP8266_ONENET_INFO		"AT+CIPSTART=\"TCP\",\"mqtts.heclouds.com\",1883\r\n"
 
@@ -196,6 +198,7 @@ unsigned char *ESP8266_GetIPD(unsigned short timeOut)//èŽ·å�–å¹³å�
 //==========================================================
 void ESP8266_Init(void)
 {
+        if (!ESP8266_WIFI_INFO[0]) return;
 		
 		ESP8266_Clear();
 		//ATæŒ‡ä»¤

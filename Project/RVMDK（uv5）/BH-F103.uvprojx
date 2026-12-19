@@ -311,7 +311,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>1</Optim>
+            <Optim>3</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>0</OneElfS>
@@ -323,7 +323,7 @@
             <wLevel>0</wLevel>
             <uThumb>0</uThumb>
             <uSurpInc>0</uSurpInc>
-            <uC99>0</uC99>
+            <uC99>1</uC99>
             <useXO>0</useXO>
             <v6Lang>0</v6Lang>
             <v6LangP>0</v6LangP>
@@ -336,7 +336,7 @@
               <MiscControls></MiscControls>
               <Define>STM32F10X_MD, USE_STDPERIPH_DRIVER, VECT_TAB_OFFSET=0x2000</Define>
               <Undefine></Undefine>
-              <IncludePath>..\..\Libraries\CMSIS;..\..\User;..\..\Libraries\FWlib\inc;..\..\APP;..\..\BSP;..\..\Main;..\..\Wifi;..\..\Onenet</IncludePath>
+              <IncludePath>..\..\Libraries\CMSIS;..\..\Update;..\..\BSP;..\..\User;..\..\Libraries\FWlib\inc;..\..\APP;..\..\BSP;..\..\Main;..\..\Wifi;..\..\Onenet</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -566,29 +566,9 @@
           <GroupName>BSP</GroupName>
           <Files>
             <File>
-              <FileName>bsp_delay.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\BSP\bsp_delay.c</FilePath>
-            </File>
-            <File>
-              <FileName>bsp_key.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\BSP\bsp_key.c</FilePath>
-            </File>
-            <File>
-              <FileName>bsp_timer.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\BSP\bsp_timer.c</FilePath>
-            </File>
-            <File>
               <FileName>bsp_usart.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\BSP\bsp_usart.c</FilePath>
-            </File>
-            <File>
-              <FileName>bsp_led.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\BSP\bsp_led.c</FilePath>
             </File>
             <File>
               <FileName>bsp_spi_flash.c</FileName>
@@ -601,19 +581,9 @@
           <GroupName>APP</GroupName>
           <Files>
             <File>
-              <FileName>bsp_dht11.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\APP\bsp_dht11.c</FilePath>
-            </File>
-            <File>
               <FileName>bsp_oled.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\APP\bsp_oled.c</FilePath>
-            </File>
-            <File>
-              <FileName>bsp_Alarm.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\BSP\bsp_Alarm.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -621,35 +591,15 @@
           <GroupName>DOC</GroupName>
           <Files>
             <File>
-              <FileName>readme.txt</FileName>
+              <FileName>OTA_README.md</FileName>
               <FileType>5</FileType>
-              <FilePath>..\..\Doc\readme.txt</FilePath>
+              <FilePath>..\..\Doc\OTA_README.md</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
           <GroupName>Wifi</GroupName>
           <Files>
-            <File>
-              <FileName>esp8266.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Onenet\esp8266.c</FilePath>
-            </File>
-            <File>
-              <FileName>MqttKit.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Onenet\MqttKit.c</FilePath>
-            </File>
-            <File>
-              <FileName>onenet.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Onenet\onenet.c</FilePath>
-            </File>
-            <File>
-              <FileName>cJSON.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Onenet\cJSON.c</FilePath>
-            </File>
             <File>
               <FileName>esp8266_ota.c</FileName>
               <FileType>1</FileType>
@@ -659,6 +609,26 @@
               <FileName>ota_tcp.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\Onenet\ota_tcp.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Update</GroupName>
+          <Files>
+            <File>
+              <FileName>ota.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Update\ota.c</FilePath>
+            </File>
+            <File>
+              <FileName>sha256.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Update\sha256\sha256.c</FilePath>
+            </File>
+            <File>
+              <FileName>stream.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Update\stream.c</FilePath>
             </File>
           </Files>
         </Group>

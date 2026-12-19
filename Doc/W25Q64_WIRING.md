@@ -1,47 +1,29 @@
-# W25Q64 接线说明
+# 接线与上电检查 / Wiring and bring-up
 
-## 使用 SPI2 接口
+[中文](../README.md) · [English](../README.en.md)
 
-STM32F103C8T6 的 SPI2 引脚（PB12~PB15）全部空闲，不存在引脚冲突。
+目标为带 8 MHz 外部晶振的 STM32F103C8T6，64 KiB Flash、20 KiB SRAM。按实际模块引脚标识核对，断电改线。Use 3.3 V logic and a common ground. Check the board schematic and connector orientation before powering the circuit.
 
-## 接线表
+| STM32 / rail | 模块 / Peripheral | 用途 / Role |
+|---|---|---|
+| PB12 | W25Q64 CS# (1) | GPIO active-low select |
+| PB14 | W25Q64 DO (2) | SPI2 MISO, floating input |
+| 3.3 V | WP# (3), HOLD# (7) | Pull high for single SPI |
+| GND | W25Q64 GND (4) | Common ground |
+| PB15 | W25Q64 DI (5) | SPI2 MOSI |
+| PB13 | W25Q64 CLK (6) | SPI2 SCK |
+| 3.3 V | W25Q64 VCC (8) | Supply for the 3.3 V variant |
+| PA2 / PA3 | ESP8266 RX / TX | USART2, 115200 8N1, cross TX/RX |
+| PA9 / PA10 | Debug adapter RX / TX | USART1, 115200 8N1. RX on the adapter is sufficient for logs |
+| PB3 / PB4 | OLED SCL / SDA | Software I²C, 7-bit 0x3C, open drain, pull up both to 3.3 V |
+| PB11 | KEY3 to GND | Internal pull-up, active low |
+| PA13 / PA14 | SWDIO / SWCLK | ST-Link. JTAG remapped off for OLED. SWD remains enabled |
+| PC13 | Optional board LED | Driven low if boot cannot select a trusted image |
 
-| STM32 引脚 | SPI2 功能 | 连接 | W25Q64 引脚 | 说明 |
-|------------|-----------|------|-------------|------|
-| **PB12**   | NSS (CS)  | →    | **CS** (#1) | 片选，低电平有效 |
-| **PB13**   | SCK       | →    | **CLK** (#6) | SPI 时钟 |
-| **PB14**   | MISO      | ←    | **DO** (#2) | 数据输出（从片到主） |
-| **PB15**   | MOSI      | →    | **DI** (#5) | 数据输入（主到从片） |
-| **3.3V**   | VCC       | →    | **VCC** (#8) | 电源 |
-| **3.3V**   | -         | →    | **WP** (#3) | 写保护，拉高取消保护 |
-| **3.3V**   | -         | →    | **HOLD** (#7) | 保持，拉高正常模式 |
-| **GND**    | GND       | →    | **GND** (#4) | 地 |
+1. 检查 ESP8266 供电和使能，避免在模块配网时同时连接两路发送端。Verify that the ESP has a suitable supply and remains connected after reset. Provision it separately before connecting the MCU.
+2. OLED 模块需有上拉电阻。若无显示，先看 USART1 的 Build 行。Check the OLED address and JTAG remap. The firmware uses a software bus with pull-ups.
+3. SPI2 按 PCLK1 / 8 配置。PCLK1 为 36 MHz 时 SCK 约 4.5 MHz。仅接受 JEDEC EF 40 17，使用 4 KiB 扇区和 256 字节页。The code checks all three ID bytes and rejects other parts.
+4. 确认 BOOT0 选择内部 Flash，使用软件启动 IWDG 的选项配置。Check the boot straps and use software-start watchdog mode. Do not change option bytes automatically.
+5. ESP-AT 需支持 CIPMODE、CIPMUX、CIPRECVMODE、CIPDINFO、CIFSR、CIPSERVER、CIPSEND 和 CIPCLOSE。Confirm station IP and active receive mode before pushing. Never expose the maintenance port to the public internet.
 
-## W25Q64 SOP8 封装引脚图
-
-```
-           ┌──────┐
-    CS  #1 │●    8│ VCC  ─── 3.3V
-    DO  #2 │     7│ HOLD ─── 3.3V
-    WP  #3 │     6│ CLK  ─── PB13
-   GND  #4 │     5│ DI   ─── PB15
-           └──────┘
-```
-
-## 实物连接
-
-1. **CS → PB12** (片选)
-2. **DO → PB14** (MISO - 数据从W25Q64到STM32)
-3. **WP → 3.3V** (写保护拉高)
-4. **GND → GND**
-5. **DI → PB15** (MOSI - 数据从STM32到W25Q64)
-6. **CLK → PB13** (SPI时钟)
-7. **HOLD → 3.3V** (保持拉高)
-8. **VCC → 3.3V**
-
-## 注意事项
-
-1. W25Q64 工作电压 2.7V~3.6V，STM32 的 3.3V 可直接供电
-2. **WP 和 HOLD 一定要接 3.3V**，悬空会导致芯片工作异常
-3. 线长建议不超过 10cm，SPI 时钟 18MHz 信号完整性较好
-4. 可在 CLK 线上串联 22Ω 电阻（可选，用于改善信号质量）
+[STM32F103x8/xB datasheet](https://www.st.com/resource/en/datasheet/stm32f103c8.pdf) · [W25Q64JV datasheet](https://media.digikey.com/pdf/Data%20Sheets/Winbond%20PDFs/W25Q64JV_RevK_3-10-21.pdf) · [ESP-AT reference](https://docs.espressif.com/projects/esp-at/en/release-v2.1.0.0_esp8266/AT_Command_Set/TCP-IP_AT_Commands.html)

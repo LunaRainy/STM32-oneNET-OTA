@@ -133,8 +133,10 @@ void PendSV_Handler(void)
   * @param  None
   * @retval None
   */
+extern volatile uint32_t ota_ms;
 void SysTick_Handler(void)
 {
+  ++ota_ms;
 }
 
 /******************************************************************************/

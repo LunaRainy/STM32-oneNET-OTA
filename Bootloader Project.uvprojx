@@ -311,7 +311,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>1</Optim>
+            <Optim>3</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>1</OneElfS>
@@ -336,7 +336,7 @@
               <MiscControls></MiscControls>
               <Define>STM32F10X_MD, USE_STDPERIPH_DRIVER</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Libraries\CMSIS;.\Libraries\FWlib\inc;.\Bootloader;.\Main</IncludePath>
+              <IncludePath>.\Libraries\CMSIS;.\Update;.\BSP;.\Libraries\FWlib\inc;.\Bootloader;.\Main</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -454,6 +454,26 @@
               <FileName>bootloader.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Bootloader\bootloader.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Update</GroupName>
+          <Files>
+            <File>
+              <FileName>ota.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Update\ota.c</FilePath>
+            </File>
+            <File>
+              <FileName>sha256.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Update\sha256\sha256.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_spi_flash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\BSP\bsp_spi_flash.c</FilePath>
             </File>
           </Files>
         </Group>
